@@ -67,7 +67,7 @@ textarea{min-height:96px;resize:vertical}
 .notice.info{background:var(--lavanda2);color:var(--violeta);border:1px solid var(--linea)}
 .notice.ok{background:var(--teal-suave);color:#06705f;border:1px solid #a9e6da}
 .linkbox{display:flex;gap:8px;margin-top:10px}
-.linkbox input{flex:1;font-size:13px;background:var(--lavanda2)}
+.linkbox input,.linkbox textarea{flex:1;font-size:13px;background:var(--lavanda2);word-break:break-all}
 .linkbox button{flex:none;padding:0 16px;border:0;border-radius:14px;background:var(--violeta);color:var(--lima);font-weight:800;cursor:pointer}
 .themes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
 .theme{border:2px solid var(--linea);border-radius:14px;padding:10px 4px;text-align:center;cursor:pointer;background:#fff;font-size:12px;font-weight:700;color:var(--sec)}
@@ -318,14 +318,15 @@ function renderLanding(){
     var link = personalLink(data);
     track("enlace_creado", { caja:nombre, deuna: !!deuna });
     var tema = THEMES[temaSel];
-    var textoCompartir = "Déjame un regalo de Navidad en mi caja poklon. Puedes dejarme una carta y un regalo por Deuna que se abre el " + CONFIG.fechaNavidad + ": " + link;
+    var textoCompartir = "Soy " + nombre + ". Déjame un regalo de Navidad en mi caja poklon. Puedes dejarme una carta y un regalo por Deuna que se abre el " + CONFIG.fechaNavidad + ": " + link;
 
     var res = $("#resultado");
     res.classList.remove("hidden");
     res.innerHTML =
       '<h2>Tu caja está lista, ' + esc(nombre) + '</h2>'
       + '<p class="muted">Este es tu enlace personal. Ábrelo, compártelo y pruébalo: existe de verdad y abre en cualquier teléfono.</p>'
-      + '<div class="linkbox"><input id="r-link" type="text" readonly value="' + esc(link) + '"><button id="r-copiar" type="button">Copiar</button></div>'
+      + '<div class="linkbox"><textarea id="r-link" readonly rows="3">' + esc(link) + '</textarea><button id="r-copiar" type="button">Copiar</button></div>'
+      + '<p class="muted">No es el enlace general: el final <b>?c=...</b> lleva tu caja, ' + esc(nombre) + '. Sin esa parte, es solo la página de inicio.</p>'
       + '<div class="row">'
       +   '<a class="btn teal" id="r-whats" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(textoCompartir) + '">' + I.share + ' Compartir por WhatsApp</a>'
       +   '<button class="btn ghost" id="r-imagen" type="button">' + I.download + ' Imagen para estados</button>'
